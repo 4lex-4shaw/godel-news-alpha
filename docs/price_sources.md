@@ -10,6 +10,7 @@ stocks, 5 years (Dec 2021 to now), extended hours, no survivorship bias.
 | **Databento US Equities Standard** | OHLCV history from 2018-05-01 included | XNAS.ITCH and other venues since 2018 (single-venue bars); **consolidated EQUS.MINI only from 2023-03-28**; EQUS.ALL not yet historical | yes | unadjusted (corporate actions separate) | **$199/mo** flat (monthly, cancel any time), OHLCV-1m included at $0; usage-based EQUS.MINI ohlcv-1m = $12/GB; $125 signup credits for new accounts | ohlcv-1m = 56 B/bar uncompressed; S&P500+NDX est. ~20 GB, all US est. ~150-200 GB |
 | **FirstRate Data Stocks Complete** | from 2000 | 16,327 tickers incl. >7,000 delisted | yes | adjusted + unadjusted both included | **$499.95 one-time** (incl. 1 month updates; then $59.95/mo optional); ETFs are a separate bundle (Stocks+ETFs bundle costs more) | 28 GB zip / 290 GB CSV |
 | Tiingo IEX | IEX venue only | IEX prints only (~2-3% of volume) | partial | n/a | free/$30 | not suitable for minute returns |
+| Existing on box | daily closes (Yahoo, 2013+) in /workspace/databento-opra/data/prices | – | – | unadjusted daily | – | no 1m equity data on box |
 
 Notes
 * Alex's existing Databento plan covers OPRA (options) only. Plans are per data service, so US
@@ -28,3 +29,8 @@ Notes
 Recommendation: start with **Alpaca free** (S&P 500 + Nasdaq-100 + ETFs, 5y, split-adjusted;
 about 2-4 hours of pulling at 200 req/min). For a survivorship-free all-US-stocks archive, buy
 **one month of Massive Stocks Starter ($29)** and bulk-download the flat files.
+
+Extended-hours column: Alpaca, Massive and FirstRate minute bars are generally published as
+covering 04:00-20:00 ET, but I could not re-confirm it on a vendor page in this pass. Check one sample
+day before relying on after-hours news timing.
+Size column: estimates from ~56 bytes per OHLCV record and typical liquid-name bar counts, not vendor quotes.
