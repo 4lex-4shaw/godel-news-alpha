@@ -20,3 +20,5 @@
   window that returns a full page until each leaf returns < 200 (complete by construction).
 * Some non-English titles show mojibake (UTF-8 decoded as Latin-1, e.g. `actualizaciÃ³n`).
   Repair with `s.encode('latin-1').decode('utf-8')` when that round-trips.
+* Per-target union (symbol + multilingual phrase queries, deduped by id): see `godel_inventory_by_target.md`.
+  Phrase "リリー" (ja) is noisy (generic "lily", e.g. trademark *LILY HALL*), so filter by the LLY ticker/entity.
