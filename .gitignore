@@ -1,0 +1,17 @@
+# data and secrets never go to the repo
+data/
+logs/
+*.env
+.env*
+secrets/
+*.key
+*.dbn
+*.dbn.zst
+*.parquet
+*.csv.gz
+*.jsonl
+__pycache__/
+.venv/
+venv/
+*.pyc
+.DS_Store

@@ -1,0 +1,33 @@
+{
+  "lookback_years": 5,
+  "universe_size": 10,
+  "bar": "1m",
+  "targets": [
+    {
+      "ticker": "TTWO", "name": "Take-Two Interactive", "country": "US",
+      "home_languages": ["en"],
+      "index_benchmark": "SPY", "index_universe": "SP500",
+      "alt_benchmarks": ["QQQ"],
+      "godel_symbols": ["TTWO:US"],
+      "godel_phrases": ["Take-Two", "Take Two Interactive", "Rockstar Games", "Grand Theft Auto", "GTA 6", "GTA VI", "侠盗猎车", "R星"]
+    },
+    {
+      "ticker": "ASML", "name": "ASML Holding (US ADR)", "country": "NL",
+      "home_languages": ["en", "nl"],
+      "index_benchmark": "QQQ", "index_universe": "NDX100",
+      "alt_benchmarks": ["EWN", "SMH", "AEX (true index; needs Euronext data)"],
+      "godel_symbols": ["ASML:US"],
+      "godel_phrases": ["ASML", "阿斯麦", "艾司摩尔"]
+    },
+    {
+      "ticker": "LLY", "name": "Eli Lilly", "country": "US",
+      "home_languages": ["en"],
+      "index_benchmark": "SPY", "index_universe": "SP500",
+      "alt_benchmarks": ["XLV"],
+      "godel_symbols": ["LLY:US"],
+      "godel_phrases": ["Eli Lilly", "礼来", "イーライリリー", "リリー"]
+    }
+  ],
+  "event_study": {"pre_minutes": 30, "post_minutes": [1, 5, 15, 30, 60, 120], "beta_window_days": 20},
+  "overnight": {"open_window_minutes": 5, "session_close_et": "16:00", "session_open_et": "09:30"}
+}
