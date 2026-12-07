@@ -34,3 +34,29 @@ Extended-hours column: Alpaca, Massive and FirstRate minute bars are generally p
 covering 04:00-20:00 ET, but I could not re-confirm it on a vendor page in this pass. Check one sample
 day before relying on after-hours news timing.
 Size column: estimates from ~56 bytes per OHLCV record and typical liquid-name bar counts, not vendor quotes.
+
+## Massive flat files: purchased and downloading (added 2026-12-07)
+
+* Alex bought 1 month of Massive Stocks Starter on 2026-12-07 ($31.57 incl. tax). Next invoice 2027-01-07;
+  plan to downgrade to the free Stocks Basic plan around 2027-01-03. Massive has no Cancel button, only Downgrade.
+* Source: S3-compatible Flat Files, endpoint `https://files.massive.com`, bucket `flatfiles`, prefix
+  `us_stocks_sip/` (S3 credentials live only in `/home/box/secrets/massive.env` on the box and in an ACL-restricted
+  `D:\massive-flatfiles\.env` on the Windows PC; never in git).
+* Datasets mirrored (S3 layout kept): `us_stocks_sip/minute_aggs_v1/YYYY/MM/YYYY-MM-DD.csv.gz` and `day_aggs_v1`
+  (also listed but not on this plan: `trades_v1`, `quotes_v1`). Columns: ticker, volume, open, close, high, low,
+  window_start (ns since epoch UTC), transactions. Unadjusted. Minute bars cover 04:00-19:59 ET (extended hours
+  confirmed on 2026-12-04). Only minutes with trades are present (sparse, no empty bars). TTWO, ASML, LLY all present.
+* Plan window: the bucket lists back to 2003-09, but GET returns 403 before **2021-12-06**. Allowed window is
+  2021-12-06 to the latest published day (2026-12-04 at check time; one trading day lag): 1,255 trading days per
+  dataset, 2,510 files, **26.79 GB** (minute 26.5 GB, day 0.29 GB).
+* Windows location: `D:\massive-flatfiles\` on WIN-F5A3R9GCJ5S (`us_stocks_sip\...`, `manifest.csv`,
+  `logs\download_YYYYMMDD.log`, `logs\progress.json`, `logs\s3_listing_*.csv`, `COMPLETE.txt` when done).
+  Downloader is `D:\massive-flatfiles\scripts\massive_downloader.py` (copy in `src/massive_downloader.py`), run by
+  Scheduled Task `MassiveFlatFilesDownloader` (at logon + hourly, single instance). Resumable, never overwrites.
+* Reading: `pandas.read_csv(path)` handles .csv.gz directly. Convert `window_start` with `pd.to_datetime(ns, utc=True)`.
+* To refresh after the plan ends: new days are only fetchable while the plan is active; download everything first.
+
+### Study extract on the box (2026-12-07)
+`src/prices.py` streamed 172 daily minute files (2026-04-01..2026-12-04) from S3 and kept 536 study tickers
+(S&P 500 + Nasdaq-100 + SPY/QQQ/EWN/XLV/SMH/SOXX/... + US-listed Dutch names) into
+`data/prices/minute/YYYY-MM-DD.parquet` (~850 MB, zstd). No raw daily files are stored on the box.

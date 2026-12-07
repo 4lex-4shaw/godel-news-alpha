@@ -1,0 +1,18 @@
+target,benchmark,end,start,car_bps,z,n_news,categories,top_title
+LLY,SPY,2026-10-20 10:39:00,2026-10-20 10:25:00,-109.19836822669141,-3.3946220128483033,0,,
+LLY,SPY,2026-10-23 15:00:00,2026-10-23 14:46:00,65.11917054138956,3.344710744822568,0,,
+LLY,SPY,2026-10-26 15:19:00,2026-10-26 15:05:00,-54.78646716177911,-3.28685171000108,1,patent_ip,Intellectual Property India Publishes Patent Application for Novel Compounds As Glp-1r Agonists And Uses Thereof [India Government News]
+LLY,SPY,2026-10-29 11:34:00,2026-10-29 11:20:00,-85.55290290235683,-3.039655099150047,1,earnings_guidance,Eli Lilly Q3 2026 Earnings Call Transcript
+LLY,SPY,2026-10-29 14:00:00,2026-10-29 13:46:00,60.31265218498732,3.1550764087808623,1,regulatory_approval,Anvisa approves 5 new pens for diabetes and obesity; total reaches 19 by 2026
+LLY,SPY,2026-11-03 15:27:00,2026-11-03 15:13:00,-82.21260877449309,-3.699987891384445,1,analyst_rating,"Top Analyst Reports for Eli Lilly, Cisco & KLA"
+LLY,SPY,2026-11-05 11:50:00,2026-11-05 11:36:00,-110.09515573096468,-3.9927560863570517,0,,
+LLY,SPY,2026-11-05 12:23:00,2026-11-05 12:09:00,-82.02276717630873,-3.578237333370068,1,drug_pricing_policy,United States: ICYMI - Drug Prices Are Falling at the Fastest Rate in Over 60 Years Under President Trump
+LLY,SPY,2026-11-05 15:05:00,2026-11-05 14:51:00,-67.71042912360572,-3.3928521825086966,1,other,LifeMD Expands Direct Pharmacy Access to Lilly’s Self-Pay GLP-1 Medicines
+LLY,SPY,2026-11-06 12:49:00,2026-11-06 12:35:00,90.19632950677429,3.3024563771570556,1,other,CVS Health splits into two companies; Google issues AI ultimatum to schools; Zipline raises $1.5B for medical supply drone delivery
+LLY,SPY,2026-11-06 15:56:00,2026-11-06 15:42:00,88.13614738331857,3.212637430671556,0,,
+LLY,SPY,2026-11-09 13:20:00,2026-11-09 13:06:00,46.38200941174967,3.7091472741824285,0,,
+LLY,SPY,2026-11-12 13:46:00,2026-11-12 13:32:00,-59.43343728918204,-3.0630719790604513,1,macro_sector,Sector Update: Healthcare Stocks Mixed Thursday Afternoon
+LLY,SPY,2026-11-16 14:53:00,2026-11-16 14:39:00,-45.13325790699856,-3.2877059302621903,1,m_and_a,Eli Lilly to Acquire Calytrix Bio in Up to $1.5 Billion Deal
+LLY,SPY,2026-12-03 10:56:00,2026-12-03 10:42:00,-91.72883018016219,-3.3350264331349218,1,macro_sector,"How Eli Lilly Stacks Up Against Johnson & Johnson, And Merck & Co, And The Rest Of The Pharmaceuticals Sector."
+LLY,SPY,2026-12-03 13:18:00,2026-12-03 13:04:00,48.8692846691532,3.2971058068768486,0,,
+LLY,SPY,2026-12-04 11:22:00,2026-12-04 11:08:00,82.9449448377867,3.185687559155856,0,,

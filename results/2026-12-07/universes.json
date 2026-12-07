@@ -1,0 +1,155 @@
+{
+ "TTWO": {
+  "target": "TTWO",
+  "index": "SP500",
+  "window": [
+   "2026-09-11",
+   "2026-12-04"
+  ],
+  "days": 60,
+  "members": [
+   "APP",
+   "RDDT",
+   "UBER",
+   "NFLX",
+   "XYZ",
+   "DASH",
+   "GOOG",
+   "AMZN",
+   "MSFT",
+   "META"
+  ],
+  "corr": {
+   "APP": 0.3,
+   "RDDT": 0.275,
+   "UBER": 0.259,
+   "NFLX": 0.246,
+   "XYZ": 0.231,
+   "DASH": 0.221,
+   "GOOG": 0.215,
+   "AMZN": 0.215,
+   "MSFT": 0.212,
+   "META": 0.212
+  },
+  "early_window": [
+   "2026-04-01",
+   "2026-06-26"
+  ],
+  "early_members": [
+   "CRM",
+   "ADBE",
+   "INTU",
+   "WDAY",
+   "NOW",
+   "ADSK",
+   "XYZ",
+   "PLTR",
+   "APP",
+   "PYPL"
+  ],
+  "overlap_with_early": 2,
+  "n_candidates": 497
+ },
+ "LLY": {
+  "target": "LLY",
+  "index": "SP500",
+  "window": [
+   "2026-09-11",
+   "2026-12-04"
+  ],
+  "days": 60,
+  "members": [
+   "MRK",
+   "JNJ",
+   "ABBV",
+   "PFE",
+   "AMGN",
+   "BMY",
+   "GILD",
+   "VTRS",
+   "VRTX",
+   "INCY"
+  ],
+  "corr": {
+   "MRK": 0.489,
+   "JNJ": 0.469,
+   "ABBV": 0.462,
+   "PFE": 0.46,
+   "AMGN": 0.445,
+   "BMY": 0.442,
+   "GILD": 0.424,
+   "VTRS": 0.332,
+   "VRTX": 0.317,
+   "INCY": 0.281
+  },
+  "early_window": [
+   "2026-04-01",
+   "2026-06-26"
+  ],
+  "early_members": [
+   "MRK",
+   "BMY",
+   "JNJ",
+   "PFE",
+   "AMGN",
+   "ABBV",
+   "GILD",
+   "VRTX",
+   "REGN",
+   "INCY"
+  ],
+  "overlap_with_early": 9,
+  "n_candidates": 497
+ },
+ "ASML": {
+  "target": "ASML",
+  "index": "NDX100",
+  "window": [
+   "2026-09-11",
+   "2026-12-04"
+  ],
+  "days": 60,
+  "members": [
+   "LRCX",
+   "AMAT",
+   "KLAC",
+   "TER",
+   "MU",
+   "MRVL",
+   "AMD",
+   "INTC",
+   "AVGO",
+   "MCHP"
+  ],
+  "corr": {
+   "LRCX": 0.779,
+   "AMAT": 0.776,
+   "KLAC": 0.764,
+   "TER": 0.717,
+   "MU": 0.663,
+   "MRVL": 0.654,
+   "AMD": 0.65,
+   "INTC": 0.635,
+   "AVGO": 0.634,
+   "MCHP": 0.622
+  },
+  "early_window": [
+   "2026-04-01",
+   "2026-06-26"
+  ],
+  "early_members": [
+   "LRCX",
+   "AMAT",
+   "KLAC",
+   "TER",
+   "AMD",
+   "MU",
+   "MCHP",
+   "MPWR",
+   "MRVL",
+   "ADI"
+  ],
+  "overlap_with_early": 8,
+  "n_candidates": 99
+ }
+}

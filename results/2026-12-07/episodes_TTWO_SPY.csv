@@ -1,0 +1,34 @@
+target,benchmark,end,start,car_bps,z,n_news,categories,top_title
+TTWO,SPY,2026-10-30 10:06:00,2026-10-30 09:52:00,250.65973133123347,3.2170645248839325,0,,
+TTWO,SPY,2026-11-05 11:46:00,2026-11-05 11:32:00,124.53767243512343,3.015325173780179,3,franchise_buzz|product_launch,Restaurants from Grand Theft Auto VI pop up in Miami. Here's where
+TTWO,SPY,2026-11-09 13:10:00,2026-11-09 12:56:00,-167.91525113022828,-4.27280438391428,0,,
+TTWO,SPY,2026-11-09 15:35:00,2026-11-09 15:21:00,-161.73447455531172,-3.942863787404515,1,franchise_buzz,GTA 6 is coming to Miami with a live Grand Theft Auto 6: The Festival special event — here's how to secure your pre-sale tickets
+TTWO,SPY,2026-11-10 10:32:00,2026-11-10 10:18:00,266.2386464969164,3.4138356058943966,3,earnings_guidance|franchise_buzz|sales_reception,"GTA 6 Generates Over $942 Million in Revenue with 9.69 million Pre Orders, Sets a New Record [PC Quest (India)]"
+TTWO,SPY,2026-11-10 11:18:00,2026-11-10 11:04:00,-165.08885226462732,-3.6569100017268723,4,franchise_buzz|other,GTA VI festival coming to Miami. When ticket lottery closes
+TTWO,SPY,2026-11-10 13:47:00,2026-11-10 13:33:00,-101.28575209839634,-3.5615859297007737,4,earnings_guidance|franchise_buzz,Take-Two Q2 Earnings Beat on Lower Costs Despite Bookings Miss
+TTWO,SPY,2026-11-11 13:05:00,2026-11-11 12:51:00,-122.99813150217122,-4.346846738161992,1,sales_reception,"GTA VI Is Now Available to Download: 212 GB, No Physical Disc, Unlock Date Not Confirmed"
+TTWO,SPY,2026-11-12 13:38:00,2026-11-12 13:24:00,97.31836213117866,3.4266540496442706,0,,
+TTWO,SPY,2026-11-16 14:36:00,2026-11-16 14:22:00,-109.92870443599608,-3.7397586145263824,3,franchise_buzz|m_and_a|product_launch,"3 facts about the Rockstar hack, its cost and the case behind the GTA 6 leaker's plea"
+TTWO,SPY,2026-11-16 15:12:00,2026-11-16 14:58:00,88.71111083153485,3.4023202545964764,3,franchise_buzz,"Miami morphs into Vice City. How restaurants, bars and cafes are promoting GTA 6 [Miami Herald]"
+TTWO,SPY,2026-11-17 12:01:00,2026-11-17 11:47:00,-178.61416456629482,-3.930436757675777,3,franchise_buzz|product_launch,Ocean Drive to the Everglades: 11 real places in GTA 6's Leonida
+TTWO,SPY,2026-11-18 10:17:00,2026-11-18 10:03:00,-247.3104208302892,-3.056883600402214,13,franchise_buzz|m_and_a|product_launch|sales_reception,New Zealand gets first dibs as the much-awaited GTA 6 global rollout begins [Hindustan Times (India)]
+TTWO,SPY,2026-11-18 11:00:00,2026-11-18 10:46:00,134.09717787205716,3.5094663731848232,12,analyst_rating|china_related|earnings_guidance|franchise_buzz|management|product_launch|sales_reception,GTA 6: Is Ultimate Edition really worth it compared to the Standard Edition?
+TTWO,SPY,2026-11-18 11:55:00,2026-11-18 11:41:00,-192.75570644439875,-3.7825345770164107,18,earnings_guidance|franchise_buzz|macro_sector|other|product_launch|sales_reception,GTA 6: What's the dynamic weather system really like?
+TTWO,SPY,2026-11-18 13:48:00,2026-11-18 13:34:00,78.99735152467,3.0721236161708037,23,franchise_buzz|macro_sector|market_move|other|product_launch|sales_reception,GTA VI frenzy spotlights potential insurance risks lurking in digital infrastructure
+TTWO,SPY,2026-11-18 15:03:00,2026-11-18 14:49:00,-87.17678301942361,-3.10695213797877,18,franchise_buzz|market_move|product_launch|sales_reception,My teen wants to play Grand Theft Auto 6. What do I need to know about the game?
+TTWO,SPY,2026-11-19 09:48:00,2026-11-19 09:34:00,-500.5714159197605,-3.0153886102877303,9,franchise_buzz|macro_sector|other,GTA VI developer's success 'a quiet sense of vindication' for a founder in Bengaluru [Hindustan Times (India)]
+TTWO,SPY,2026-11-19 10:36:00,2026-11-19 10:22:00,235.38530179301017,3.422577376260557,7,franchise_buzz|m_and_a|other|product_launch|sales_reception,GTA 6 Cheat Codes for PS5 and Xbox Series X/S-Bring Back the Lost Art of Pure Chaos with 61 Cheats [PC Quest (India)]
+TTWO,SPY,2026-11-19 12:48:00,2026-11-19 12:34:00,-119.25816266411191,-3.2582851394404764,11,franchise_buzz|market_move|product_launch|sales_reception,Leave requests and absences soar as gamers get their hands on GTA VI – data
+TTWO,SPY,2026-11-20 10:00:00,2026-11-20 09:46:00,272.1904365216567,3.16545084287994,8,franchise_buzz|management|product_launch|sales_reception,Grand Theft Auto 6 lets players respawn – a new prison art exhibition shows what happens when you can’t
+TTWO,SPY,2026-11-20 11:42:00,2026-11-20 11:28:00,115.72747892277168,3.284452784150917,2,franchise_buzz,What SW Florida landmarks are featured on GTA 6 video game
+TTWO,SPY,2026-11-20 12:43:00,2026-11-20 12:29:00,-91.86930659823777,-3.0528701032533236,8,franchise_buzz|product_launch,"GTA 6: Who is Abbey Clancy? Model threatens to fire 4 of her staff for booking day off to play game, says 'not normal' [Mint (New Delhi)]"
+TTWO,SPY,2026-11-20 14:37:00,2026-11-20 14:23:00,533.7408361917517,5.5024995853326715,12,earnings_guidance|franchise_buzz|other|product_launch|sales_reception|sec_filing,Myron Gardner steals plane in GTA 6 and flies over Kaseya Center. And other Heat notes [Miami Herald]
+TTWO,SPY,2026-11-20 15:08:00,2026-11-20 14:54:00,205.5913458171728,4.618098476734098,17,franchise_buzz|market_move|other|product_launch|sales_reception,"Grand Theft Auto VI takes record $3.8 bn on first day, publisher says"
+TTWO,SPY,2026-11-23 15:49:00,2026-11-23 15:35:00,-108.06501241531116,-3.2760075731580764,3,franchise_buzz|management|product_launch,"Roblox Engagement Hasn't Been Materially Affected by GTA VI, Oppenheimer Says"
+TTWO,SPY,2026-11-24 11:35:00,2026-11-24 11:21:00,168.24198997582673,3.749330379134738,2,franchise_buzz,Grand Theft Auto VI could cost $87.67 after taxes in Shreveport
+TTWO,SPY,2026-11-24 12:41:00,2026-11-24 12:27:00,101.54305267054845,3.549258869562551,1,franchise_buzz,"Thanksgiving Weekend Top 10: Step away from GTA VI & check out ‘Black Nativity,’ Christmas in the Village [South Florida Sun-Sentinel]"
+TTWO,SPY,2026-11-25 12:21:00,2026-11-25 12:07:00,-71.13673980665104,-3.0479191568969015,1,franchise_buzz,"#Orchids&Onions | Nando's wins with GTA VI, Mazda loses out [Bizcommunity (South Africa)]"
+TTWO,SPY,2026-11-25 14:23:00,2026-11-25 14:09:00,-79.08615415347954,-3.1772015259116144,0,,
+TTWO,SPY,2026-11-27 11:49:00,2026-11-27 11:35:00,-131.800648554683,-3.3475876891508207,3,franchise_buzz,"Grand Theft Auto VI Can Hit Stable 40 FPS on PlayStation 5 With Unlocked Framerate Mod, Yet High Temperatures Risk Damaging the System"
+TTWO,SPY,2026-12-03 13:24:00,2026-12-03 13:10:00,90.36609179798785,3.0084145365859234,2,earnings_guidance|franchise_buzz|sales_reception,GTA VI PC port efforts are hitting a wall: Claude token costs
+TTWO,SPY,2026-12-03 15:54:00,2026-12-03 15:40:00,-99.72926116435447,-3.1144866630241212,1,other,"Xfinity Gamers Downloaded GTAVI in Nearly Half the Time of Telco Fixed Wireless and Matched Fiber, Independent Research Shows"

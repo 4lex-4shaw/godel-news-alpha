@@ -1,74 +1,155 @@
 # godel-news-alpha
 
-What kinds of news drive **idiosyncratic** moves in a single stock, minute by minute, and overnight?
+What kinds of news drive **idiosyncratic** moves in a single stock, minute by minute and overnight?
 
-Pilot targets: **TTWO** (Take-Two Interactive), **ASML** (US ADR), **LLY** (Eli Lilly).
-News source: [Godel Terminal API](https://platform.godelterminal.com/docs), all languages
-(English, Chinese, and the company's home language, e.g. Dutch for ASML).
+Pilot targets: **TTWO** (Take-Two Interactive), **LLY** (Eli Lilly), **ASML** (US ADR).
+News: [Godel Terminal API](https://platform.godelterminal.com/docs), filtered to English, Chinese, and the
+home language (Dutch for ASML). Prices: Massive (ex-Polygon) Stocks Starter flat files, SIP 1-minute bars.
 
-> Data and API keys are **never** committed. Everything under `data/` and `logs/` is git-ignored.
-> The Godel key is read from the `GODEL_API_KEY` env var or a local env file outside the repo.
+> Data and API keys are **never** committed. `data/`, `logs/`, `*.env`, `*.parquet` and `*.jsonl` are git-ignored.
+> Only small result files (markdown, CSV, PNG) under `results/<date>/` are committed.
+
+**Latest results: [`results/2026-12-07/summary.md`](results/2026-12-07/summary.md)**
+
+## TL;DR (run 2026-12-07; news window 2026-10-19 to 2026-12-04, about 34 trading days)
+
+**The main result is a magnitude effect, not a direction effect.** For TTWO and LLY, the 15-minute
+idiosyncratic move after a story is about **1.3x** the normal size for that time of day. This holds
+against both the index ETF and the peer universe (t about 2.1-2.9). ASML shows **no excess**
+(1.0-1.1x). No category's *signed* mean CAR survives a Benjamini-Hochberg multiple-testing
+correction (q < 0.10). Read the category numbers below as hypotheses to test, not as findings.
+
+| | TTWO | LLY | ASML |
+|---|---|---|---|
+| Peer universe (top-10 1m corr, S&P 500 / NDX) | APP, RDDT, UBER, NFLX, XYZ, DASH, GOOG, AMZN, MSFT, META (corr 0.20-0.30; unstable: 2/10 overlap with Apr-Jun) | MRK, JNJ, ABBV, PFE, AMGN, BMY, GILD, VTRS, VRTX, INCY (0.28-0.49; 9/10 stable) | LRCX, AMAT, KLAC, TER, MU, MRVL, AMD, INTC, AVGO, MCHP (0.62-0.78; 8/10 stable) |
+| Deduped stories in window | 3,730 | 1,358 | 701 (only 1 Dutch) |
+| Mean \|15-min CAR\| after story vs normal: vs ETF / vs universe | 1.35x (t 2.8) / 1.31x (t 2.4) | 1.33x (t 2.3) / 1.34x (t 2.1) | 1.11x (t 1.0) / 1.11x (t 1.0) |
+| Idiosyncratic 15-min episodes (\|z\|>=3) with a story nearby, vs base rate | 85-88% vs 56% (lift 1.5-1.6) | 56-59% vs 48% (lift 1.2) | 24-27% vs 21% (lift 1.2-1.3) |
+| Strongest category signals (none survive BH) | **earnings/guidance:** +97 bps vs SPY / +89 bps vs universe at 60 min (n=17, 13 days, hit 76%/65%, t 2.5). **Analyst rating:** +30 bps at 15 min (n=8, t 1.5; sentiment-signed t 2.8). **Sales/reception & product launch:** 1.5-1.8x normal \|CAR\| at 60 min (t 2.8-3.2), no reliable direction | **Regulatory/FDA:** +23 bps vs universe at 30 min (n=20, hit 80%, t 2.1). **Earnings/guidance:** headline sentiment *reverses* by 60 min (signed -20 to -38 bps, t -2.4 to -2.8) | **Macro/sector headlines:** the 1-min move after them is *smaller* than normal (0.5-0.6x, BH q 0.01-0.06), so ASML moves with its sector, not on the headline. **"Market move" headlines:** signed CAR -16 to -20 bps at 15-30 min (t -3; reversal after "ASML shares rise" headlines). **Patent headlines:** -19 to -25 bps at 15-60 min (n=10-11 on only 7 days; likely a timing artefact) |
+| Overnight (prev close -> 09:35) | Mean \|abnormal gap\| 142 bps vs SPY. Earnings/guidance nights 227 bps vs 56 bps other nights (Welch t 3.1); sales/reception nights 4-6x (BH q 0.003 at 09:45, but only 4 comparison nights) | Every night had news; +65 bps/night mean vs SPY (+40 vs universe), t about 2: a post-earnings (Oct 29-30) drift, not a news-type effect | Earnings-guidance nights: sentiment-signed +71 bps vs QQQ (n=14, t 3.1). Export-control nights had *smaller* gaps (0.6-0.8x). Capital-return nights +134/+162 bps (n=6; routine Monday buyback notices, so mostly a weekend effect) |
+
+### Per-stock reading
+
+* **TTWO.** News flow was dominated by the GTA VI launch (Nov 19, 2026). Earnings/guidance stories
+  (Q2 FY27 on Nov 10) are the one category with a consistent positive post-story drift on both
+  benchmarks. Launch, review and sales coverage brings bigger idiosyncratic swings (1.5-1.8x)
+  without a consistent sign. The largest episodes (Nov 10 09:47 -543 bps; Nov 19-24 opens) line up
+  with earnings and launch-week stories. The universe is a loose "high-beta consumer tech" basket
+  (the best correlation is only 0.30), so the universe benchmark is only slightly better than SPY.
+* **LLY.** The peer universe (big pharma) is tight and stable. Godel had almost no LLY coverage
+  before Oct 19, which is why the Aug 5 Q2 jump (+747 bps overnight) has no matched story. In the
+  window, FDA/regulatory stories show the cleanest positive intraday drift vs peers. Earnings
+  headlines whose wording reads positive tend to fade within the hour.
+* **ASML.** Semiconductor-equipment peers explain most of ASML's minute variance (corr up to 0.78).
+  Godel's ASML stream is mostly patents, sector wraps and China/export-control politics, and none
+  of these produce excess idiosyncratic moves intraday. Overnight, earnings-tone and buyback
+  headlines line up with the gap direction (small n). The home-language (Dutch) feed is effectively
+  empty: 1 story.
 
 ## Method
 
-1. **Peer universe (per target).** From the target's home index (S&P 500 for TTWO/LLY; see the
-   ASML note below), pick the 10 members whose 1-minute log returns correlate most with the
-   target's over a short trailing window (default 20 trading days, regular session, first minute
-   dropped). Re-estimated monthly with no look-ahead, using point-in-time index membership.
-2. **Idiosyncratic returns, two benchmarks, kept separate.**
-   * vs **index** (SPY for S&P 500, QQQ for Nasdaq-100): `ar = r_stock - beta * r_index`
-   * vs **universe** (equal-weight average of the 10 peers): `ar = r_stock - beta * r_universe`
-   Betas come from trailing regular-session minutes only.
-3. **Intraday event study.** Each Godel document's `publishedAt` is mapped to the first 1m bar at or
-   after it. We measure cumulative abnormal returns over +1/+5/+15/+30/+60/+120 minutes (and a
-   -30..-1 pre-drift check), plus abnormal volume. Stories within 5 minutes are merged into one
-   episode, and syndicated duplicates are clustered across languages and timed at first appearance.
-4. **Reverse mapping.** Find idiosyncratic intraday episodes (large |CAR| against both benchmarks
-   compared with non-news minutes at the same time of day) and map each to the news that hit in the
-   preceding minutes, so we learn which moves have news and which don't.
-5. **Overnight study (separate).** `ln(open_5min / prior close)` for stock, index and universe,
-   giving an abnormal overnight gap. It is regressed on the news published between 16:00 ET and
-   09:30 ET, by type, language, source type and timing (after the close vs pre-market).
-6. **News typing.** Rules on `sourceTypes` and titles first (earnings/guidance, M&A, product/launch,
-   FDA/trial, export controls/policy, analyst action, management, litigation, capital return,
-   sector wrap, broadcast noise). Then an optional LLM pass for multilingual leftovers. Results per
-   type: mean/median CAR, sign hit-rate, day-clustered t-stats, and placebo distributions.
+1. **Universe.** For each target, take the 10 members of its index with the highest correlation of
+   regular-session 1-minute log returns. The window is the **last 60 trading days**
+   (2026-09-11..2026-12-04), dropping the first minute of each day (opening auction / overnight gap)
+   and requiring at least 80% non-missing minutes. ETFs, the target itself and second share classes
+   are excluded. Members are the current Dec-2026 S&P 500 (TTWO, LLY) or Nasdaq-100 (ASML) lists,
+   which carries a survivorship caveat. The first-60-day universe (Apr-Jun) is reported for
+   stability. *Why 60 days:* it covers the whole news window, is long enough for stable 1-minute
+   correlations (about 23k minutes), and is short enough to reflect current co-movement.
+2. **Benchmarks, kept separate.** (a) The index ETF: SPY for S&P 500 targets, QQQ for ASML, plus EWN
+   as an extra Netherlands/AEX proxy. (b) The equal-weight mean of the 10 peers' 1-minute returns.
+   `AR_t = r_t - beta_d * r_bench,t`, with `beta_d` estimated by OLS on the **prior 20 trading days**
+   of non-overlapping 5-minute returns (no look-ahead; 5-minute bars reduce asynchronous-trading
+   attenuation).
+3. **News.** All Godel queries are merged and deduped by doc id. A document is relevant if its
+   title mentions target keywords (company, products, franchise, CEO, Chinese/Japanese names), or
+   if it is ticker-tagged with the target **and** either tags at most 3 tickers or lists the target
+   among its first 2 (Godel orders tickers by salience). Dropped: 13F/424B2/FWP-type filings,
+   filings not about the target, and TV broadcast-slot transcripts. Kept languages: en, zh
+   (hans/hant), and nl for ASML. **Story dedupe:** the same normalised title (mojibake repaired,
+   [source] tags stripped) within 48 h counts as one story, timed at its first appearance.
+   **Window:** Godel is sparse before the first week with 20 or more stories, which is
+   2026-10-19 for all three targets, so the study starts there.
+4. **Classifier** (`src/classify.py`). A deterministic multilingual regex classifier (en/zh/nl/ja),
+   multi-label. Categories: earnings_guidance, analyst_rating, product_launch, sales_reception,
+   clinical_trial*, regulatory_approval, drug_pricing_policy*, export_controls_china*,
+   china_related, patent_ip, legal, m_and_a, management, capital_return_financing, sec_filing,
+   fund_holdings, macro_sector, market_move, franchise_buzz (TTWO GTA/Rockstar coverage with no
+   harder hook), other. Starred categories apply only to the relevant target. It also assigns a
+   small lexicon sentiment (+1/0/-1) used for "signed" CARs.
+5. **Intraday event study** (`src/event_study.py`). `t0` = publishedAt floored to the minute, and
+   only stories during the regular session count. `CAR(h)` = sum of AR over bars t0..t0+h-1, i.e.
+   from the last price before the story minute to h minutes later, within the same session. Event
+   dedupe: a (target, category) event must have no same-category story in the prior 60 min (30 min
+   for `all_news`). Reported per category, benchmark and horizon (1/5/15/30/60):
+   * n and distinct days
+   * mean and median CAR (bps), hit rate and t
+   * mean |CAR| vs the unconditional mean |CAR_h| over all session minutes (ratio, and t on the difference)
+   * sentiment-signed CAR
+   * Benjamini-Hochberg q-values across all tests with n >= 8
+6. **Episodes** (`src/episodes.py`). Rolling 15-minute CAR is standardised by its standard
+   deviation *at the same minute of day*. Episodes are |z| >= 3 and at least 30 min apart. Each is
+   matched to stories with t0 in [start-15 min, end] and compared with the share of all 15-minute
+   windows that have a story, overall and per category (lift).
+7. **Overnight** (`src/overnight.py`). `ln(P(09:35 or 09:45) / P(prior 15:59 close))` for the
+   stock, the ETF and the universe, giving an abnormal gap with the same beta. Each night is tagged
+   with the categories of stories published from the prior session end to 09:30, weekends included.
+   For each category: mean/median/hit/t, plus mean |gap| vs nights *without* that category (Welch
+   t). "No news" is not usable as a baseline because almost every night had news in the window.
 
-## Data
+## Caveats (read before trading anything)
 
-| Input | Source | Status |
-|---|---|---|
-| News | Godel `GET /v1-beta/documents` (by `symbols` and by multilingual `phrase`) | see `docs/godel_inventory.md` |
-| 1m OHLCV, US stocks + ETFs | to be decided, see `docs/price_sources.md` | pending Alex's decision |
-| Index membership | S&P 500 (Wikipedia), Nasdaq-100 (Nasdaq API), AEX (Wikipedia), snapshots in `data/reference/` | current snapshot; point-in-time from change logs later |
+* **Short history and small samples.** About 34 trading days of dense Godel coverage; most category
+  cells have n=8-60 events on 7-28 distinct days. Events within a day are not independent; the t
+  stats are plain, not day-clustered. With about 1,000 tests, around 50 have |t|>2 by chance, and
+  essentially nothing directional survives BH correction.
+* **Regime.** The TTWO window *is* the GTA VI launch, and the LLY window is Q3 earnings plus
+  orforglipron/retatrutide news. These are not representative periods.
+* **Timestamps.** About 85-90% of Godel timestamps are rounded to the minute, and many sources
+  (newspapers, portals) publish hours after the wire. A "story minute" is first appearance in
+  Godel, not the true wire time. Pre-event drift (see `car_path_*.png`) partly reflects this.
+* **Classifier.** It is regex-based. Spot checks are reasonable, but there are misfires (e.g.
+  patents vs approvals was fixed; "results" in trial vs earnings headlines). The sentiment lexicon
+  is crude, so only about 15-25% of events get a non-zero sign.
+* **Universe.** Built from current index members and from the last 60 days, which overlaps the
+  event window (a mild look-ahead in peer *selection*; betas are strictly prior). TTWO's universe is
+  weak and unstable.
+* **Prices.** Unadjusted SIP minute bars. One split appears in the sample (KLAC 2026-06-12, about
+  10:1), but it falls outside the news window and only affects that one overnight return. Other
+  >25% gaps (INTC, RDDT 2026-10-30; APP 2026-11-05) are real earnings moves of universe members.
+  The prior close is the 15:59 bar, so the 16:00 closing auction print is excluded. EWN is thin
+  (21 of 34 nights have a 09:34 print).
+* **ASML's home market.** No Euronext Amsterdam minute data; ASML's US-hours ADR trading overlaps
+  Amsterdam only 09:30-11:30 ET. Only 4 Dutch Godel docs exist (1 relevant).
 
-Important constraint: Godel's per-symbol archive is **shallow**. The earliest tagged docs are
-LLY 2026-05-01, ASML 2026-07-13 and TTWO 2026-10-16, so the event study covers months, not 5 years.
-See `docs/godel_notes.md`.
+## Reproduce
+
+```bash
+python -m src.godel_fetch ...            # Godel pull (resumable; key from env, never committed)
+python -m src.prices --start 2026-04-01  # stream Massive flat files -> data/prices/minute/*.parquet (study tickers only)
+python -m src.run_study --build 20261207 # news build + panel + universes + event/episode/overnight study -> results/<date>[_HHMM]/
+```
+`src/prices.py` reads S3 credentials from `/home/box/secrets/massive.env`. Derived caches
+(`data/derived/*_<build>.parquet`) are written once per build tag and never overwritten. Each run
+writes a new results folder.
 
 ## Layout
 
 ```
-config/targets.json      targets, benchmarks, Godel symbols/phrases, study windows
-src/godel_fetch.py       resumable, append-only Godel puller (windowed, split-on-full-page, dedupe by id)
-src/godel_stats.py       archive inventory -> docs/godel_inventory.md
-src/prices.py            1m price fetchers (Alpaca / Massive flat files / Databento), append-only
-src/universe.py          correlation-based peer universe
-src/abnormal.py          rolling beta, abnormal returns vs index / universe
-src/event_study.py       intraday event study (spec)
-src/overnight.py         overnight gap study (spec)
-src/classify.py          news-type classification (spec)
-run_godel_pull.sh        background runner (safe to re-run; resumes)
+config/targets.json           targets, benchmarks, Godel symbols/phrases
+src/godel_fetch.py            resumable, append-only Godel puller
+src/godel_stats.py, godel_target_stats.py   archive inventories -> docs/
+src/prices.py                 Massive flat files (S3) -> per-day parquet of study tickers (append-only)
+src/panel.py                  regular-session 1m close panel, returns, half-day calendar
+src/universe.py               correlation-based peer universe
+src/abnormal.py               prior-20-day 5-min beta, minute abnormal returns
+src/news.py                   relevance filter, language filter, story dedupe, classification
+src/classify.py               multilingual rule classifier + lexicon sentiment
+src/event_study.py            intraday event study
+src/episodes.py               idiosyncratic episode detection + news matching
+src/overnight.py              overnight gap study
+src/run_study.py              orchestration, tables, charts -> results/<date>/
+src/massive_downloader.py     full 5y flat-file mirror (runs on the Windows box -> D:\massive-flatfiles)
+docs/                         Godel notes/inventory, price-source comparison, index decision
+results/<date>/               summary.md, *_stats.csv, episodes, overnight nights, PNG charts
 ```
-
-## Run
-
-```bash
-pip install -r requirements.txt
-export GODEL_API_KEY=...            # or GODEL_ENV_FILE=/path/to/godel.env
-./run_godel_pull.sh                 # appends to data/raw/godel/<query>/<YYYY-MM>.jsonl
-python3 src/godel_stats.py
-```
-
-Storage rule: raw data is append-only and every record carries a `fetched_at` UTC timestamp. Past
-records are never rewritten. Re-runs re-scan only the last few days for late-arriving documents.
