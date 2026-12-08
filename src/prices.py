@@ -12,7 +12,7 @@ Usage: python -m src.prices --start 2026-04-01 [--end YYYY-MM-DD] [--workers 4]
 Credentials: /home/box/secrets/massive.env (MASSIVE_S3_*). Never logged.
 """
 import argparse, csv, datetime as dt, glob, gzip, io, os, pathlib, re, sys, time
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor, ProcessPoolExecutor, as_completed
 
 import pandas as pd
 
@@ -25,7 +25,9 @@ ENV = pathlib.Path("/home/box/secrets/massive.env")
 EXTRA = ["SPY", "QQQ", "EWN", "XLV", "SMH", "SOXX", "XLC", "IWM", "DIA",
          "ASML", "TTWO", "LLY",
          # US-listed Dutch/AEX names (ADRs or primary US lines) as extra ASML context
-         "ING", "PHG", "SHEL", "UL", "RELX", "MT", "AEG", "STLA", "NXPI", "ASX"]
+         "ING", "PHG", "SHEL", "UL", "RELX", "MT", "AEG", "STLA", "NXPI", "ASX",
+         # pre-rename symbols of current index members (needed for the 5-year window)
+         "FB", "SQ", "ANTM", "FISV", "PKI", "RE", "FLT", "ABC", "CDAY", "WRK", "PEAK", "DISH", "BRK.B"]
 
 
 def log(msg):
@@ -113,11 +115,14 @@ def main():
     ap.add_argument("--start", default="2026-04-01")
     ap.add_argument("--end", default=dt.date.today().isoformat())
     ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--procs", action="store_true", help="one S3 client per process (CSV parsing is CPU-bound)")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     tickers = set(study_tickers())
     c, b = s3_client()
     days = list_days(c, b, a.start, a.end)
+    if a.procs:
+        return main_procs(a, days, tickers)
     todo = [d for d in days if not (OUT / f"{d[0]}.parquet").exists()]
     log(f"prices: {len(tickers)} tickers, {len(days)} days in [{a.start},{a.end}], {len(todo)} to extract")
     n = 0
@@ -129,6 +134,25 @@ def main():
                 log(f"  {day} {st} rows={rows} ({n}/{len(todo)})")
             except Exception as ex_:
                 log(f"  ERROR {type(ex_).__name__}: {str(ex_)[:200]}")
+    log("prices: done")
+
+
+def _proc_day(args):
+    day, key, tickers = args
+    c, b = s3_client()
+    try:
+        return extract_day(c, b, day, key, tickers)
+    except Exception as ex_:
+        return day, f"ERROR {type(ex_).__name__}: {str(ex_)[:200]}", 0
+
+
+def main_procs(a, days, tickers):
+    todo = [d for d in days if not (OUT / f"{d[0]}.parquet").exists()]
+    log(f"prices: {len(tickers)} tickers, {len(days)} days in [{a.start},{a.end}], {len(todo)} to extract (processes)")
+    n = 0
+    with ProcessPoolExecutor(a.workers) as ex:
+        for day, st, rows in ex.map(_proc_day, [(d, k, tickers) for d, k, s in todo]):
+            n += 1; log(f"  {day} {st} rows={rows} ({n}/{len(todo)})")
     log("prices: done")
 
 

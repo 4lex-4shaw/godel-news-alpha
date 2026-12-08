@@ -9,7 +9,14 @@ home language (Dutch for ASML). Prices: Massive (ex-Polygon) Stocks Starter flat
 > Data and API keys are **never** committed. `data/`, `logs/`, `*.env`, `*.parquet` and `*.jsonl` are git-ignored.
 > Only small result files (markdown, CSV, PNG) under `results/<date>/` are committed.
 
-**Latest results: [`results/2026-12-07/summary.md`](results/2026-12-07/summary.md)**
+v1 results (Godel, 7 weeks): [`results/2026-12-07/summary.md`](results/2026-12-07/summary.md)
+
+**Latest results (v2, 5 years, second-level): [`results/2026-12-08/summary.md`](results/2026-12-08/summary.md)**
+v2 covers 2021-12-09 to 2026-12-07 and uses Benzinga News + SEC EDGAR (to the second) as the primary news, Godel as a supplement, and Massive 1-second bars with horizons from 10s to 60m.
+**Headline:** stories coincide with 1.3–2x larger idiosyncratic moves from 10s onward, and with 1.6–2.3x larger overnight gaps vs no-news nights. Direction is not predictable intraday after FDR. Overnight, the headline sentiment sign predicts the open (LLY FDA/analyst nights +42–61 bps, ASML analyst nights +111–146 bps; q about 0.08).
+v2 code: `src/v2_*.py`, `src/classify_bz.py`, `src/edgar_headlines.py`, `src/seconds_rest.py`, `src/seconds_sample_pc.py`; the steps are in `run_v2.sh`.
+
+
 
 ## TL;DR (run 2026-12-07; news window 2026-10-19 to 2026-12-04, about 34 trading days)
 

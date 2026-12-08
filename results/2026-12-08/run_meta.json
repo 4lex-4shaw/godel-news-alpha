@@ -1,0 +1,63 @@
+{
+ "meta": {
+  "TTWO": {
+   "beta_etf_median": 0.8508061783207352,
+   "beta_univ_median": 0.492725903557828,
+   "n_intraday_story_events": 1277,
+   "nights": 1252,
+   "nights_with_news": 247
+  },
+  "LLY": {
+   "beta_etf_median": 0.5832180788150737,
+   "beta_univ_median": 0.8577471882798711,
+   "n_intraday_story_events": 1766,
+   "nights": 1252,
+   "nights_with_news": 616
+  },
+  "ASML": {
+   "beta_etf_median": 1.1303140937173877,
+   "beta_univ_median": 0.7070108357070346,
+   "n_intraday_story_events": 656,
+   "nights": 1252,
+   "nights_with_news": 190
+  }
+ },
+ "universes": {
+  "TTWO": [
+   "CRM",
+   "XYZ",
+   "MSFT",
+   "NFLX",
+   "AMZN",
+   "ADSK",
+   "PYPL",
+   "TWLO",
+   "CRWD",
+   "ADBE"
+  ],
+  "LLY": [
+   "MRK",
+   "JNJ",
+   "ABBV",
+   "PFE",
+   "BMY",
+   "AMGN",
+   "GILD",
+   "VRTX",
+   "ABT",
+   "ZTS"
+  ],
+  "ASML": [
+   "AMAT",
+   "LRCX",
+   "KLAC",
+   "TER",
+   "NVDA",
+   "MRVL",
+   "AMD",
+   "MCHP",
+   "ADI",
+   "MU"
+  ]
+ }
+}
