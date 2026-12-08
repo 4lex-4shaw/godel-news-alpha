@@ -60,3 +60,15 @@ Size column: estimates from ~56 bytes per OHLCV record and typical liquid-name b
 `src/prices.py` streamed 172 daily minute files (2026-04-01..2026-12-04) from S3 and kept 536 study tickers
 (S&P 500 + Nasdaq-100 + SPY/QQQ/EWN/XLV/SMH/SOXX/... + US-listed Dutch names) into
 `data/prices/minute/YYYY-MM-DD.parquet` (~850 MB, zstd). No raw daily files are stored on the box.
+
+## Massive 1-second bars (REST), added 2026-12-08
+
+* Endpoint: `GET https://api.massive.com/v2/aggs/ticker/{T}/range/1/second/{date}/{date}?adjusted=false&limit=50000&sort=asc` (follow `next_url` if present; `apiKey` must be appended to it).
+  Fields per bar: `v, vw, o, c, h, l, t (unix ms UTC), n`. `adjusted=false` so it matches the unadjusted minute flat files.
+* **History on our Stocks Starter key:** first day that returns 200 is **2021-12-09** (2021-12-06/07/08 return 403 "plan doesn't include this data timeframe"); latest complete day tested 2026-12-07 (2026-12-08 was partial/DELAYED). So ~3 trading days shorter than the minute flat files at the start.
+* **Session coverage varies by era:** early years (2022-2023) often start ~08:00 ET; from 2024 the API returns 04:00-20:00 ET. The 2026-12-07 response also contained 56 bars from Sun 2026-12-06 21:00 ET (overnight session). Files store whatever the API returns for the requested date.
+* **Rate:** 40 requests in 4.5 s with no 429 seen; downloader paces at 8 requests/s with backoff.
+* **Download:** `src/massive_seconds_downloader.py` (stdlib only), setup `src/massive_seconds_setup_windows.ps1`, trading-day list `src/massive_trading_days.txt` (NYSE sessions).
+  Runs on Alex's Windows desktop in `D:\massive-seconds\` as Scheduled Task `MassiveSecondsDownloader` (at logon + hourly, resumable, single-instance lock).
+  Layout `D:\massive-seconds\<TICKER>\<YYYY>\<TICKER>_<YYYY-MM-DD>.csv.gz` (csv.gz chosen over parquet: smaller here, ~40% less, and no pyarrow needed on Windows), `manifest.csv`, `logs\progress.json`, `COMPLETE.txt`.
+  33 tickers x 1,253 trading days (2021-12-09..2026-12-07) = 41,349 ticker-days. Estimated size ~3-4.5 GB (sampled 3 days x 33 tickers: 2.2 / 2.7 / 5.6 MB csv.gz per day for all 33).
