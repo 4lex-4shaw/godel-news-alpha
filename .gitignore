@@ -15,3 +15,5 @@ __pycache__/
 venv/
 *.pyc
 .DS_Store
+.venv-news/
+scratch/*.json

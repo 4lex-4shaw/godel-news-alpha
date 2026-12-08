@@ -153,3 +153,6 @@ src/massive_downloader.py     full 5y flat-file mirror (runs on the Windows box 
 docs/                         Godel notes/inventory, price-source comparison, index decision
 results/<date>/               summary.md, *_stats.csv, episodes, overnight nights, PNG charts
 ```
+
+## News sources
+See `docs/news_sources.md` for the 5-year news-source comparison (Massive/Benzinga-aggregated news, EDGAR, PR Newswire, GDELT, Eastmoney, EODHD, paid options) and fetchers in `src/`.
