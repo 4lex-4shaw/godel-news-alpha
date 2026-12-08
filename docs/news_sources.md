@@ -114,3 +114,62 @@ python3 src/gdelt_fetch.py                       # resumable (data/state/gdelt_d
 .venv-news/bin/python src/eastmoney_search_fetch.py
 ```
 Raw files are append-only with `_pulled_at`; dedupe downstream by `id`/`url` (re-running a pull appends a fresh batch).
+
+## Massive "Benzinga News" add-on (`/benzinga/v2/news`), probed 2026-12-08
+
+Bought by Alex on 2026-12-08 (Individual, monthly). It renews 2027-01-08, and the plan is to cancel it on 2027-01-03. All downloads below are already finished.
+
+**Entitlement check:**
+
+| Endpoint | Result |
+|---|---|
+| `GET /benzinga/v2/news` | **200** |
+| `/benzinga/v1/news` | 404 (no such path) |
+| `/benzinga/v1/{ratings, earnings, guidance, bulls-bears-say, analyst-insights, consensus-ratings/TTWO, firms, analysts}` | 403 "not entitled" (these are separate Benzinga add-ons) |
+
+**API:**
+- Filters: `tickers` (also `.any_of` / `.all_of`), `published.gte/.lt`, `channels`, `tags`, `author`, and `stocks`. Use `sort=published.asc`.
+- `limit` can go up to 50000. Paging is by cursor through `next_url`, and `apiKey` must be re-appended to it.
+- Rate-limit header: `x-ratelimit-limit: 50000`. We were never throttled at 4–5 requests per second. A full month (about 25k stories) arrives in about 1–4 s using `limit=10000` pages.
+
+**Fields:**
+- `benzinga_id`, `title`, `teaser`, `body` (HTML), `tickers`, `channels`, `tags`, `author`, `url`, `images`, `published`, `last_updated`.
+- 89.5% of study-ticker stories have a non-empty body. Some items are headline-only.
+- Titles contain HTML entities (`&#39;`).
+
+**Depth:**
+- The earliest story is `2009-04-27T18:39:00Z`, matching the documented start.
+- Volume: about 5k stories/month in 2010, 10–13k/month in 2011–19, and 18–28k/month from 2022 on.
+
+**Timestamp precision:**
+- `published` is UTC to **the second**. 98.1% of study-ticker stories have a non-:00 seconds field (94.7% in 2009 and about 98.5% from 2012 on).
+- So this is real second-level time, unlike `/v2/reference/news`.
+- `last_updated` differs from `published` on 50% of stories (later edits). **Use `published` as the event time.**
+
+**Study tickers** (`src/benzinga_news_downloader.py tickers`, giving `data/raw/benzinga_news/<T>.jsonl` with state in `data/state/benzinga_news_tickers.json`). The pull runs through 2026-12-07 inclusive. Columns: all-history rows / rows published since 2021-12-09 (the study window).
+
+| T | all | since 2021-12-09 | T | all | since 2021-12-09 | T | all | since 2021-12-09 |
+|---|---|---|---|---|---|---|---|---|
+| TTWO | 2,592 | 1,076 | ASML | 1,970 | 1,327 | LLY | 6,377 | 3,410 |
+| APP | 1,593 | 1,241 | RDDT | 997 | 997 | UBER | 5,766 | 3,634 |
+| NFLX | 14,214 | 5,309 | XYZ | 583 | 583 | DASH | 2,004 | 1,564 |
+| GOOG | 26,001 | 12,492 | AMZN | 31,681 | 15,811 | MSFT | 26,455 | 15,297 |
+| META | 12,425 | 12,416 | MRK | 6,387 | 2,378 | JNJ | 7,430 | 2,611 |
+| ABBV | 4,047 | 1,841 | PFE | 10,488 | 3,604 | AMGN | 4,081 | 1,345 |
+| BMY | 4,580 | 1,637 | GILD | 5,182 | 1,400 | VTRS | 448 | 373 |
+| VRTX | 2,608 | 1,035 | INCY | 1,728 | 653 | LRCX | 2,332 | 1,393 |
+| AMAT | 3,469 | 1,791 | KLAC | 1,696 | 905 | TER | 1,303 | 656 |
+| MU | 8,421 | 4,707 | MRVL | 3,919 | 2,289 | AMD | 11,318 | 7,037 |
+| INTC | 11,846 | 5,463 | AVGO | 5,598 | 3,822 | MCHP | 1,656 | 823 |
+
+- **All 33 tickers:** 231,195 rows (178,467 unique stories, since one story can tag several study tickers).
+- **Tickers are tagged by their symbol at publication time.** Old symbols were pulled as aliases: `FB.jsonl` (13,872, META before 2022-06), `SQ.jsonl` (3,728, XYZ before 2025-01) and `MYL.jsonl` (1,948, VTRS predecessor).
+- A handful of `benzinga_id`s appear twice within a ticker (for example, re-issued items). Dedupe on `benzinga_id`, keeping the latest `last_updated`.
+
+**Full archive (all tickers):**
+- Location: `D:\massive-benzinga\` on the desktop, written by Scheduled Task `MassiveBenzingaDownloader` (at logon plus hourly, resumable, single-instance lock). Setup script: `src/massive_benzinga_setup_windows.ps1`.
+- Layout: `<YYYY>/<YYYY-MM>.jsonl.gz`, plus `manifest.csv`, `logs/progress.json` (refreshed every 60 s) and `COMPLETE.txt`.
+- The current month is stored as `2026-12.upto-2026-12-08.jsonl.gz`.
+- Result: **2,950,133 stories in 213 month files, 1.65 GB gzip**, covering 2009-04-27 → 2026-12-07. Finished 2026-12-08 at 14:55 ET after about 7.5 min.
+- A second copy was pulled on the box at `data/raw/benzinga_archive/` (gitignored).
+- To extend later: rerun with a later `--cutoff`. Finished months are never rewritten. For December 2026, a new `upto-` file would overlap the old one, so dedupe on `benzinga_id`.
