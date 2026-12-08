@@ -38,7 +38,7 @@ Daily coverage check 2021-12-01..2026-12-07 (GET /bars, 1D): 1,259 bars per tick
 **B. Godel daily (GET /bars, `adjust=none`) vs Massive minute bars rolled to a daily regular-session bar** (TTWO, ASML, LLY; 2026-12-03 and 2026-12-04).
 * Open, high, low: **identical** in all 6 cases.
 * Close: identical for TTWO on 12-03; otherwise Godel differs from the last Massive regular-session minute by 0.03-0.6 (e.g. TTWO 12-04: 232.38 vs 232.49; LLY 12-04: 1424.07 vs 1423.49). Godel's daily close looks like the official closing price, Massive's last minute bar is the last trade before 16:00.
-* Volume: Godel daily volume is 15-50% higher than Massive's regular-session volume (e.g. LLY 12-03: 2.65M vs 1.86M). Treat volumes as not comparable without checking the definition.
+* Volume: Godel daily volume is 15-54% higher than Massive's regular-session volume (e.g. LLY 12-03: 2.65M vs 1.86M). Treat volumes as not comparable without checking the definition.
 * The direct comparison asked for (Godel 1S -> 1 minute vs Massive minute for the three stocks) **could not be done**, because no Godel 1S data for those stocks is reachable.
 
 ## Limits and caveats of `POST /v1-beta/aggregates`
