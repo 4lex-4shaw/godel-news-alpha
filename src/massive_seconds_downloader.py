@@ -206,18 +206,21 @@ class Downloader:
         total = len(tasks)
         todo = [x for x in tasks if not os.path.exists(self.path(*x))]
         self.log(f"start: {len(self.tickers)} tickers x {len(self.days)} days = {total} ticker-days; {len(todo)} to download; threads={self.threads}")
-        last = 0
+        mon_stop = threading.Event()
+        def monitor():
+            while not mon_stop.wait(60):
+                p = self.progress(total)
+                self.log(f"progress {p['ticker_days_done']}/{total} ({p['pct']}%), session {self.counts}, {self.bytes/1e9:.3f} GB")
+        threading.Thread(target=monitor, daemon=True).start()
         with ThreadPoolExecutor(self.threads) as ex:
             futs = []
             for x in todo:
                 if self.free_gb() < self.min_free_gb:
                     self.log(f"ABORT: free disk {self.free_gb():.1f} GB < {self.min_free_gb} GB"); self.stop.set(); break
                 futs.append(ex.submit(self.task, *x))
-                if time.time() - last > 60:
-                    p = self.progress(total); last = time.time()
-                    self.log(f"progress {p['ticker_days_done']}/{total} ({p['pct']}%), session {self.counts}, {self.bytes/1e9:.3f} GB")
             for f in futs:
                 f.result()
+        mon_stop.set()
         p = self.progress(total)
         self.log(f"pass finished: {p['ticker_days_done']}/{total} ({p['pct']}%), session {self.counts}")
         if p["ticker_days_done"] == total:
