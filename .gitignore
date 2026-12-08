@@ -17,3 +17,4 @@ venv/
 .DS_Store
 .venv-news/
 scratch/*.json
+scratch/
