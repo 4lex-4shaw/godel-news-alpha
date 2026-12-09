@@ -14,6 +14,8 @@ v1 results (Godel, 7 weeks): [`results/2026-12-07/summary.md`](results/2026-12-0
 **Latest results (v2, 5 years, second-level): [`results/2026-12-08/summary.md`](results/2026-12-08/summary.md)**
 v2 covers 2021-12-09 to 2026-12-07 and uses Benzinga News + SEC EDGAR (to the second) as the primary news, Godel as a supplement, and Massive 1-second bars with horizons from 10s to 60m.
 **Headline:** stories coincide with 1.3–2x larger idiosyncratic moves from 10s onward, and with 1.6–2.3x larger overnight gaps vs no-news nights. Direction is not predictable intraday after FDR. Overnight, the headline sentiment sign predicts the open (LLY FDA/analyst nights +42–61 bps, ASML analyst nights +111–146 bps; q about 0.08).
+**Intraday-only deep dive (v3: retimed to first release, 1s–60m, no overnight): [`results/2026-12-08/intraday.md`](results/2026-12-08/intraday.md)**
+
 v2 code: `src/v2_*.py`, `src/classify_bz.py`, `src/edgar_headlines.py`, `src/seconds_rest.py`, `src/seconds_sample_pc.py`; the steps are in `run_v2.sh`.
 
 

@@ -13,3 +13,7 @@ python3 -m src.seconds_rest SPY,QQQ,EWN,XLV,SMH,CRM,ADSK,PYPL,TWLO,CRWD,ADBE,ABT
 python3 -m src.seconds_rest SQ 2021-12-09 2025-01-20
 python3 -m src.v2_study results/2026-12-08                          # per-target checkpoints in data/derived/v2/stage_*.pkl
 python3 -m src.v2_report results/2026-12-08
+# v3 intraday deep dive
+python3 -m src.v3_retime && python3 -m src.v3_events
+# PC: python seconds_sample_pc.py v3_queries_pc.csv.gz v3_samples_pc.csv.gz ; copy to data/derived/v3/samples_pc.csv.gz
+python3 -m src.v3_study results/2026-12-08                          # per-target checkpoints data/derived/v3/ar_*.parquet
